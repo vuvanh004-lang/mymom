@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Note for Mom</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital@0;1&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="falling-container">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+    </div>
+
+    <div class="card-container" id="cardContainer">
+
+        <div class="card-closed">
+            <div class="decorations">
+                <p class="title">For the Best Mom</p>
+                <p class="instruction">Click to open</p>
+            </div>
+        </div>
+
+        <div class="card-opened">
+            <img src="mom-photo.jpg" alt="A photo of my amazing mom" class="mom-photo">
+            
+            <div class="letter-content">
+                <h2>Dearest Mom,</h2>
+                <p>
+                    On this special day, I want to thank you for being the most wonderful teacher, both in life and in the classroom. Your wisdom, kindness, and love have shaped the person I am today.
+                </p>
+                <p class="signature">
+                    Wishing you a day as lovely as you are.
+                    <br>
+                    With all my love.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cardContainer = document.getElementById('cardContainer');
+        cardContainer.addEventListener('click', () => {
+            cardContainer.classList.toggle('opened');
+        });
+    </script>
+
+</body>
+</html>

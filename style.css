@@ -1,0 +1,132 @@
+/* Apply new fonts and a new animated background */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    /* A more sophisticated, elegant color scheme */
+    background: linear-gradient(-45deg, #f3e0e2, #e1c6c9, #c3a3a7, #b28a8f);
+    background-size: 400% 400%;
+    animation: gradient-animation 15s ease infinite;
+    /* Using the imported Merriweather font as the default */
+    font-family: 'Merriweather', serif;
+    overflow: hidden;
+}
+
+/* Definition for the background animation */
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- THE CARD --- */
+
+/* Making the card LARGER */
+.card-container {
+    position: relative;
+    width: 350px; /* Increased from 300px */
+    height: 500px; /* Increased from 420px */
+    cursor: pointer;
+    perspective: 1200px;
+    z-index: 100;
+}
+
+/* The front of the card with the new font and colors */
+.card-closed {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #a0747c; /* A dusty rose color */
+    color: #f7f3f3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+    transform-origin: left center;
+    z-index: 10;
+}
+
+/* Using the elegant 'Playfair Display' for the main title */
+.card-closed .title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; /* Larger font size */
+    font-weight: bold;
+    margin: 0;
+    border-bottom: 2px solid #f7f3f3;
+    padding-bottom: 10px;
+}
+
+.card-closed .instruction {
+    font-size: 16px;
+    margin-top: 25px;
+    font-style: italic;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+}
+
+/* The inside of the card */
+.card-opened {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #fffafa; /* A warm, creamy white */
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    padding: 25px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.5s 0.5s ease-in-out;
+}
+
+/* NEW: Styling for your mother's photo */
+.mom-photo {
+    width: 150px;       /* Set a fixed width */
+    height: 150px;      /* Set a fixed height */
+    border-radius: 50%; /* This makes the image a perfect circle */
+    object-fit: cover;  /* Ensures the image covers the area without distortion */
+    border: 4px solid #d4b6ba; /* A soft, matching border */
+    margin-bottom: 20px;
+}
+
+.letter-content { text-align: center; color: #4d4244; }
+.letter-content h2 { font-family: 'Playfair Display', serif; color: #a0747c; margin-top: 0; font-size: 28px; }
+.letter-content .signature { margin-top: 20px; font-style: italic; color: #a0747c; }
+
+/* The opening animation logic */
+.card-container.opened .card-closed { transform: rotateY(-180deg); opacity: 0; }
+.card-container.opened .card-opened { opacity: 1; z-index: 20; }
+
+/* --- THE FALLING PETALS EFFECT --- */
+/* (This part is mostly unchanged, but will look great with the new background) */
+.falling-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 99; }
+.petal { position: absolute; top: -20px; width: 15px; height: 15px; background-color: rgba(255, 255, 255, 0.7); border-radius: 50% 0; opacity: 0; animation: fall 10s linear infinite; }
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+/* Randomizing the fall animation for a natural look */
+.petal:nth-child(1) { left: 10%; animation-duration: 15s; animation-delay: 0s; }
+.petal:nth-child(2) { left: 20%; animation-duration: 10s; animation-delay: -5s; }
+.petal:nth-child(3) { left: 30%; animation-duration: 18s; animation-delay: -2s; }
+.petal:nth-child(4) { left: 40%; animation-duration: 12s; animation-delay: -10s; }
+.petal:nth-child(5) { left: 50%; animation-duration: 16s; animation-delay: -4s; }
+.petal:nth-child(6) { left: 60%; animation-duration: 11s; animation-delay: -8s; }
+.petal:nth-child(7) { left: 70%; animation-duration: 14s; animation-delay: -1s; }
+.petal:nth-child(8) { left: 80%; animation-duration: 10s; animation-delay: -6s; }
+.petal:nth-child(9) { left: 90%; animation-duration: 17s; animation-delay: -3s; }
+.petal:nth-child(10) { left: 5%; animation-duration: 13s; animation-delay: -7s; }
+.petal:nth-child(11) { left: 25%; animation-duration: 11s; animation-delay: -9s; }
+.petal:nth-child(12) { left: 65%; animation-duration: 14s; animation-delay: -11s; }
